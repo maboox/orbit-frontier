@@ -1,0 +1,10 @@
+{
+  "name": "Orbit Frontier",
+  "short_name": "Orbit Frontier",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1538",
+  "theme_color": "#1a1538",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

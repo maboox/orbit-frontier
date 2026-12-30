@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>مرز مدار · Orbit Frontier — بازی پرتاب موشک با مسابقه‌ی زنده</title>
+<meta name="description" content="Launch your rocket, release each stage at the perfect moment and race your friends live into orbit. Runs fully on GitHub Pages.">
+<meta name="theme-color" content="#1a1538">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>@font-face{font-family:'Russo One';src:url(fonts/russo-one.woff2) format('woff2');font-display:swap}@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <div id="ui">
+    <!-- in-game controls -->
+    <button id="bQuit" class="iconbtn hidden" title="Quit" data-tt="Quit">✕</button>
+    <button id="bLang" class="iconbtn langbtn">EN</button>
+    <button id="stL" class="steer hidden" aria-label="steer left">◀</button>
+    <button id="stR" class="steer hidden" aria-label="steer right">▶</button>
+
+    <!-- MENU -->
+    <section id="menu" class="screen show">
+      <div class="logo">
+        <div class="l1" data-t="ORBIT">ORBIT</div>
+        <div class="l2" data-t="FRONTIER">FRONTIER</div>
+        <div class="l3" data-t="LIVE MULTIPLAYER">LIVE MULTIPLAYER</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="stats">
+        <div><span data-t="BEST">BEST</span><b id="mBest">0</b></div>
+        <div><span data-t="COINS">COINS</span><b id="mCoins">0</b></div>
+      </div>
+      <button class="btn big" id="bPlay" data-t="▶ PLAY">▶ PLAY</button>
+      <button class="btn alt" id="bMulti" data-t="👥 MULTIPLAYER">👥 MULTIPLAYER</button>
+      <button class="btn dark" id="bHangar" data-t="🚀 HANGAR">🚀 HANGAR</button>
+      <div class="row">
+        <button class="btn small dark" id="bSound">🔊</button>
+        <button class="btn small dark" id="bHelp" data-t="HOW TO PLAY">HOW TO PLAY</button>
+      </div>
+    </section>
+
+    <!-- HELP -->
+    <section id="help" class="screen dim">
+      <h2 data-t="HOW TO PLAY">HOW TO PLAY</h2>
+      <div class="panel helptext">
+        <p data-th="help1"><b>TAP / SPACE</b> to launch.</p>
+        <p data-th="help2">Every stage burns its fuel. <b>Tap again to release the stage</b> right when the fuel gauge reaches the <span class="g">GREEN</span> zone for a <b>PERFECT</b> boost. Chain perfects for a combo multiplier.</p>
+        <p data-th="help3">Too early wastes fuel. Too late and the empty stage drags you down.</p>
+        <p data-th="help4"><b>◀ ▶ / A D / arrow keys</b> steer around birds, planes, meteors and satellites. Hits slow you down.</p>
+        <p data-th="help5">Grab <span class="y">coins</span>, <span class="r">fuel cans</span>, <span class="c">shields</span> and <span class="m">magnets</span>. Spend coins on new rockets in the Hangar.</p>
+        <p data-th="help6"><b>Multiplayer:</b> create a room, share the code or link, and race live, peer to peer.</p>
+      </div>
+      <button class="btn" data-back data-t="OK">OK</button>
+    </section>
+
+    <!-- HANGAR -->
+    <section id="hangar" class="screen dim scroll">
+      <h2 data-t="HANGAR">HANGAR</h2>
+      <div class="coinline">🪙 <b id="hCoins">0</b></div>
+      <div id="hList" class="grid"></div>
+      <button class="btn" data-back data-t="BACK">BACK</button>
+    </section>
+
+    <!-- MULTIPLAYER -->
+    <section id="multi" class="screen dim scroll">
+      <h2 data-t="MULTIPLAYER">MULTIPLAYER</h2>
+      <div id="mpSetup" class="panel">
+        <label data-t="PILOT NAME">PILOT NAME</label>
+        <input id="mpName" maxlength="14" placeholder="Pilot" data-tp="Pilot" autocomplete="off">
+        <button class="btn alt full" id="bQuick" data-t="⚡ QUICK PUBLIC ROOM">⚡ QUICK PUBLIC ROOM</button>
+        <button class="btn full" id="bCreate" data-t="➕ CREATE PRIVATE ROOM">➕ CREATE PRIVATE ROOM</button>
+        <div class="joinrow">
+          <input id="mpCode" maxlength="8" placeholder="ROOM CODE" data-tp="ROOM CODE" autocomplete="off">
+          <button class="btn green" id="bJoin" data-t="JOIN">JOIN</button>
+        </div>
+      </div>
+      <div id="mpLobby" class="panel hidden">
+        <label data-t="ROOM">ROOM</label>
+        <div class="roomcode" id="mpRoomCode">-----</div>
+        <button class="btn small dark full" id="bCopy" data-t="🔗 COPY INVITE LINK">🔗 COPY INVITE LINK</button>
+        <label data-t="PILOTS">PILOTS</label>
+        <ul id="mpPlayers"></ul>
+        <button class="btn green full hidden" id="bStart" data-t="🚀 START RACE">🚀 START RACE</button>
+        <div id="mpWait" class="muted hidden" data-t="Waiting for the host to start…">Waiting for the host to start…</div>
+        <button class="btn small dark full" id="bLeaveRoom" data-t="LEAVE ROOM">LEAVE ROOM</button>
+      </div>
+      <div id="mpStatus" class="muted"></div>
+      <button class="btn dark" id="bMpBack" data-t="BACK">BACK</button>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="over" class="screen dim">
+      <div id="oTitle" class="otitle" data-t="ALTITUDE">ALTITUDE</div>
+      <div id="oScore" class="oscore">0</div>
+      <div id="oBest" class="obest">BEST 0</div>
+      <div id="oZone" class="ozone"></div>
+      <div class="panel orow">
+        <div><span data-t="PERFECTS">PERFECTS</span><b id="oPerf">0</b></div>
+        <div><span data-t="MAX COMBO">MAX COMBO</span><b id="oCombo">0</b></div>
+        <div><span data-t="COINS">COINS</span><b id="oCoins">+0</b></div>
+      </div>
+      <ul id="oRank" class="hidden"></ul>
+      <div id="oMpMsg" class="muted hidden"></div>
+      <button class="btn big" id="bRetry" data-t="↻ RETRY">↻ RETRY</button>
+      <button class="btn green hidden" id="bRematch" data-t="🚀 REMATCH">🚀 REMATCH</button>
+      <div class="row">
+        <button class="btn small dark" id="bOHangar" data-t="🚀 HANGAR">🚀 HANGAR</button>
+        <button class="btn small dark" id="bOMenu" data-t="MENU">MENU</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </div>
+</div>
+
+<!-- PeerJS (bundled locally): WebRTC peer-to-peer. The free public PeerJS broker is used only for the first handshake; game data flows directly between players. -->
+<script src="lib/peerjs.min.js"></script>
+<script src="i18n.js"></script>
+<script src="net.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
