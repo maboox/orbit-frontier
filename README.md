@@ -4,6 +4,12 @@
 
 فارسی (پیش‌فرض) و انگلیسی — دکمه‌ی زبان گوشه‌ی بالای صفحه است. / Persian (default) and English, switch with the language button.
 
+<p align="center">
+  <img src="docs/orbit-1.jpg" alt="orbit-1" width="260">
+  <img src="docs/orbit-2.jpg" alt="orbit-2" width="260">
+</p>
+
+
 بازی پرتاب موشک به سبک Space Frontier (گرافیک فلت، آسمان غروب، برج قرمز، جدا کردن طبقه‌ها با تایمینگ) که کاملاً روی **GitHub Pages** و **بدون سرور** اجرا می‌شود و چند نفر می‌توانند **زنده و هم‌زمان** با هم مسابقه بدهند.
 
 A Space-Frontier-style rocket staging game in plain HTML5 canvas. No build step, no server, live peer-to-peer multiplayer on GitHub Pages.
