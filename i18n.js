@@ -48,7 +48,7 @@
     'help5': 'Grab <span class="y">coins</span>, <span class="r">fuel cans</span>, <span class="c">shields</span> and <span class="m">magnets</span>. Spend coins on new rockets in the Hangar.',
     'help6': '<b>Multiplayer:</b> create a room, share the code or link, and race live, peer to peer.',
   };
-  let lang = localStorage.getItem('orbitfrontier_lang') || 'fa';
+  let lang = localStorage.getItem('orbitfrontier_lang') || 'en';
   const faDigits = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
   window.T = s => (lang === 'fa' ? (FA[s] ?? s) : (EN[s] ?? s));
   window.N = s => (lang === 'fa' ? faDigits(s) : String(s)); // numbers in the current script
